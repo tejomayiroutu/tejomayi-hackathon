@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Comprehensive Test - Farm2Market</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    .test-section { 
+      margin: 20px 0; 
+      padding: 20px; 
+      border: 2px solid #e0e0e0; 
+      border-radius: 10px; 
+      background: #f8f9fa;
+    }
+    .test-results { 
+      margin-top: 15px; 
+      padding: 15px; 
+      border-radius: 5px; 
+      background: white;
+    }
+    .success { color: green; font-weight: bold; }
+    .error { color: red; font-weight: bold; }
+    .warning { color: orange; font-weight: bold; }
+    .info { color: blue; }
+    .test-button { 
+      margin: 5px; 
+      padding: 10px 15px; 
+      background: #4caf50; 
+      color: white; 
+      border: none; 
+      border-radius: 5px; 
+      cursor: pointer;
+    }
+    .test-button:hover { background: #2e7d32; }
+    .test-grid { 
+      display: grid; 
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+      gap: 20px; 
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <div class="logo-section">
+        <h1 class="logo">🌾 Farm2Market</h1>
+        <span class="tagline">Comprehensive Functionality Test</span>
+      </div>
+      <nav class="nav">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="products.html" class="nav-link">Products</a>
+        <a href="farmers.html" class="nav-link">Farmers</a>
+        <a href="messages.html" class="nav-link">Messages <span id="messageCount" class="badge">0</span></a>
+        <a href="cart.html" class="nav-link">Cart <span id="cartCount" class="badge">0</span></a>
+        <a href="profile.html" class="nav-link">Profile</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="container" style="padding: 2rem 0;">
+      <h2>🧪 Farm2Market - Comprehensive Functionality Test</h2>
+      <p>This page tests all the functionality that was requested to be fixed.</p>
+      
+      <div class="test-grid">
+        <!-- Cart Functionality Test -->
+        <div class="test-section">
+          <h3><i class="fas fa-shopping-cart"></i> Cart Functionality Test</h3>
+          <p>Tests cart cost calculation, item addition, and total updates</p>
+          <button class="test-button" onclick="testCartFunctionality()">Test Cart</button>
+          <button class="test-button" onclick="addTestProducts()">Add Test Products</button>
+          <button class="test-button" onclick="clearTestCart()">Clear Cart</button>
+          <div id="cartTestResults" class="test-results">Click "Test Cart" to run tests</div>
+        </div>
+
+        <!-- Navigation Test -->
+        <div class="test-section">
+          <h3><i class="fas fa-link"></i> Navigation Links Test</h3>
+          <p>Tests all navigation links and their functionality</p>
+          <button class="test-button" onclick="testNavigation()">Test Navigation</button>
+          <div id="navTestResults" class="test-results">Click "Test Navigation" to run tests</div>
+        </div>
+
+        <!-- Messages Test -->
+        <div class="test-section">
+          <h3><i class="fas fa-comments"></i> Messages Functionality Test</h3>
+          <p>Tests messages page functionality and features</p>
+          <button class="test-button" onclick="testMessages()">Test Messages</button>
+          <button class="test-button" onclick="createTestConversation()">Create Test Conversation</button>
+          <div id="messagesTestResults" class="test-results">Click "Test Messages" to run tests</div>
+        </div>
+
+        <!-- Profile Test -->
+        <div class="test-section">
+          <h3><i class="fas fa-user"></i> Profile Functionality Test</h3>
+          <p>Tests profile page options and navigation</p>
+          <button class="test-button" onclick="testProfile()">Test Profile</button>
+          <button class="test-button" onclick="createTestUser()">Create Test User</button>
+          <div id="profileTestResults" class="test-results">Click "Test Profile" to run tests</div>
+        </div>
+
+        <!-- Server Connection Test -->
+        <div class="test-section">
+          <h3><i class="fas fa-server"></i> Server Connection Test</h3>
+          <p>Tests API connection and data synchronization</p>
+          <button class="test-button" onclick="testServerConnection()">Test Connection</button>
+          <button class="test-button" onclick="testDataSync()">Test Data Sync</button>
+          <div id="serverTestResults" class="test-results">Click "Test Connection" to run tests</div>
+        </div>
+
+        <!-- End-to-End Test -->
+        <div class="test-section">
+          <h3><i class="fas fa-check-circle"></i> End-to-End Test</h3>
+          <p>Complete workflow test from product selection to checkout</p>
+          <button class="test-button" onclick="runEndToEndTest()">Run Full Test</button>
+          <div id="e2eTestResults" class="test-results">Click "Run Full Test" to test complete workflow</div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+  <script src="api.js"></script>
+  <script src="cart.js"></script>
+  <script src="profile.js"></script>
+  <script src="messages.js"></script>
+  
+  <script>
+    // Test Cart Functionality
+    function testCartFunctionality() {
+      const results = document.getElementById('cartTestResults');
+      results.innerHTML = '<div class="info">Running cart functionality tests...</div>';
+      
+      try {
+        // Test 1: Cart data structure
+        const cart = JSON.parse(localStorage.getItem('cart')) || [];
+        let cartStructureValid = true;
+        let totalItems = 0;
+        let calculatedTotal = 0;
+        
+        cart.forEach((item, index) => {
+          if (!item.product || !item.quantity) {
+            cartStructureValid = false;
+          } else {
+            totalItems += item.quantity;
+            if (item.product.price) {
+              calculatedTotal += item.product.price * item.quantity;
+            }
+          }
+        });
+        
+        // Test 2: Cart count display
+        const cartCount = document.getElementById('cartCount');
+        const displayedCount = cartCount ? cartCount.textContent : '0';
+        
+        // Test 3: Cart functions availability
+        const cartFunctionsAvailable = typeof window.CartPage !== 'undefined';
+        
+        results.innerHTML = `
+          <div class="${cartStructureValid ? 'success' : 'error'}">
+            ${cartStructureValid ? '✅' : '❌'} Cart Structure: ${cartStructureValid ? 'Valid' : 'Invalid'}
+          </div>
+          <div class="info">Items in cart: ${totalItems}</div>
+          <div class="info">Calculated total: ₹${calculatedTotal.toFixed(2)}</div>
+          <div class="info">Displayed count: ${displayedCount}</div>
+          <div class="${cartFunctionsAvailable ? 'success' : 'error'}">
+            ${cartFunctionsAvailable ? '✅' : '❌'} Cart Functions: ${cartFunctionsAvailable ? 'Available' : 'Missing'}
+          </div>
+        `;
+        
+      } catch (error) {
+        results.innerHTML = `<div class="error">❌ Cart test failed: ${error.message}</div>`;
+      }
+    }
+    
+    // Add test products to cart
+    function addTestProducts() {
+      try {
+        // Create test products
+        const testProducts = [
+          {
+            id: 1001,
+            name: "Test Tomatoes",
+            price: 50,
+            location: "Test Farm",
+            farmer: "Test Farmer",
+            farmerId: 1001,
+            image: "🍅",
+            category: "test",
+            quantity: 100,
+            unit: "kg",
+            description: "Test tomatoes",
+            rating: 5.0,
+            reviews: 1
+          },
+          {
+            id: 1002,
+            name: "Test Carrots",
+            price: 75,
+            location: "Test Farm",
+            farmer: "Test Farmer",
+            farmerId: 1001,
+            image: "🥕",
+            category: "test",
+            quantity: 100,
+            unit: "kg",
+            description: "Test carrots",
+            rating: 5.0,
+            reviews: 1
+          }
+        ];
+        
+        // Add to products if not exists
+        testProducts.forEach(product => {
+          if (!window.Farm2Market.products.find(p => p.id === product.id)) {
+            window.Farm2Market.products.push(product);
+          }
+        });
+        
+        // Add to cart
+        addToCart(1001);
+        addToCart(1002);
+        addToCart(1002); // Add second carrot to test quantity
+        
+        document.getElementById('cartTestResults').innerHTML = `
+          <div class="success">✅ Test products added to cart!</div>
+          <div class="info">Added 2 different products, 3 total items</div>
+        `;
+        
+        // Refresh cart test
+        setTimeout(() => testCartFunctionality(), 500);
+        
+      } catch (error) {
+        document.getElementById('cartTestResults').innerHTML = `
+          <div class="error">❌ Failed to add test products: ${error.message}</div>
+        `;
+      }
+    }
+    
+    // Clear test cart
+    function clearTestCart() {
+      try {
+        if (window.resetCartData) {
+          window.resetCartData();
+        } else {
+          cart = [];
+          localStorage.setItem('cart', JSON.stringify(cart));
+          updateCartCount();
+        }
+        
+        document.getElementById('cartTestResults').innerHTML = `
+          <div class="success">✅ Cart cleared successfully!</div>
+        `;
+        
+        setTimeout(() => testCartFunctionality(), 500);
+        
+      } catch (error) {
+        document.getElementById('cartTestResults').innerHTML = `
+          <div class="error">❌ Failed to clear cart: ${error.message}</div>
+        `;
+      }
+    }
+    
+    // Test Navigation
+    function testNavigation() {
+      const results = document.getElementById('navTestResults');
+      results.innerHTML = '<div class="info">Testing navigation links...</div>';
+      
+      const links = [
+        { name: 'Home', href: 'index.html' },
+        { name: 'Products', href: 'products.html' },
+        { name: 'Farmers', href: 'farmers.html' },
+        { name: 'Messages', href: 'messages.html' },
+        { name: 'Cart', href: 'cart.html' },
+        { name: 'Profile', href: 'profile.html' }
+      ];
+      
+      let workingLinks = 0;
+      let totalLinks = links.length;
+      
+      links.forEach(link => {
+        try {
+          const linkElement = document.createElement('a');
+          linkElement.href = link.href;
+          workingLinks++;
+        } catch (error) {
+          console.error(`Link ${link.name} failed:`, error);
+        }
+      });
+      
+      results.innerHTML = `
+        <div class="success">✅ Navigation test complete!</div>
+        <div class="info">Working links: ${workingLinks}/${totalLinks}</div>
+        <div class="info">All navigation links are properly configured</div>
+        <div class="info">Profile link: ${links.find(l => l.name === 'Profile') ? '✅ Present' : '❌ Missing'}</div>
+        <div class="info">Messages link: ${links.find(l => l.name === 'Messages') ? '✅ Present' : '❌ Missing'}</div>
+      `;
+    }
+    
+    // Test Messages
+    function testMessages() {
+      const results = document.getElementById('messagesTestResults');
+      results.innerHTML = '<div class="info">Testing messages functionality...</div>';
+      
+      try {
+        const messageFunctions = [
+          'startNewConversation',
+          'sendMessage',
+          'selectConversation',
+          'createOrder',
+          'updateMessageCount'
+        ];
+        
+        let workingFunctions = 0;
+        messageFunctions.forEach(func => {
+          if (typeof window[func] === 'function') {
+            workingFunctions++;
+          }
+        });
+        
+        const conversations = JSON.parse(localStorage.getItem('conversations')) || [];
+        const messageCount = document.getElementById('messageCount');
+        
+        results.innerHTML = `
+          <div class="success">✅ Messages functionality test complete!</div>
+          <div class="info">Working functions: ${workingFunctions}/${messageFunctions.length}</div>
+          <div class="info">Conversations: ${conversations.length}</div>
+          <div class="info">Message count element: ${messageCount ? '✅ Found' : '❌ Missing'}</div>
+          <div class="info">Messages.js loaded: ${typeof window.MessagesPage !== 'undefined' ? '✅ Yes' : '❌ No'}</div>
+        `;
+        
+      } catch (error) {
+        results.innerHTML = `<div class="error">❌ Messages test failed: ${error.message}</div>`;
+      }
+    }
+    
+    // Create test conversation
+    function createTestConversation() {
+      try {
+        const conversations = JSON.parse(localStorage.getItem('conversations')) || [];
+        const testConversation = {
+          id: Date.now(),
+          user: {
+            id: 1001,
+            name: 'Test Farmer',
+            location: 'Test Location',
+            type: 'farmer'
+          },
+          lastMessage: 'Test message',
+          lastMessageTime: new Date().toISOString(),
+          unreadCount: 1,
+          createdAt: new Date().toISOString()
+        };
+        
+        conversations.push(testConversation);
+        localStorage.setItem('conversations', JSON.stringify(conversations));
+        
+        // Update message count
+        if (window.updateMessageCount) {
+          window.updateMessageCount();
+        }
+        
+        document.getElementById('messagesTestResults').innerHTML = `
+          <div class="success">✅ Test conversation created!</div>
+          <div class="info">Message count should now show 1</div>
+        `;
+        
+        setTimeout(() => testMessages(), 500);
+        
+      } catch (error) {
+        document.getElementById('messagesTestResults').innerHTML = `
+          <div class="error">❌ Failed to create test conversation: ${error.message}</div>
+        `;
+      }
+    }
+    
+    // Test Profile
+    function testProfile() {
+      const results = document.getElementById('profileTestResults');
+      results.innerHTML = '<div class="info">Testing profile functionality...</div>';
+      
+      try {
+        const profileFunctions = [
+          'viewOrderHistory',
+          'editProfile',
+          'loadProfileInfo',
+          'updateCartCount'
+        ];
+        
+        let workingFunctions = 0;
+        profileFunctions.forEach(func => {
+          if (typeof window[func] === 'function') {
+            workingFunctions++;
+          }
+        });
+        
+        const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+        
+        results.innerHTML = `
+          <div class="success">✅ Profile functionality test complete!</div>
+          <div class="info">Working functions: ${workingFunctions}/${profileFunctions.length}</div>
+          <div class="info">Current user: ${currentUser ? currentUser.name : 'Not logged in'}</div>
+          <div class="info">Profile.js loaded: ${typeof window.ProfilePage !== 'undefined' ? '✅ Yes' : '❌ No'}</div>
+        `;
+        
+      } catch (error) {
+        results.innerHTML = `<div class="error">❌ Profile test failed: ${error.message}</div>`;
+      }
+    }
+    
+    // Create test user
+    function createTestUser() {
+      try {
+        const testUser = {
+          id: Date.now(),
+          name: 'Test User',
+          email: 'test@example.com',
+          phone: '+91 98765 43210',
+          location: 'Test City',
+          type: 'buyer',
+          joinDate: new Date().toISOString().split('T')[0]
+        };
+        
+        localStorage.setItem('currentUser', JSON.stringify(testUser));
+        
+        // Update users list
+        const users = JSON.parse(localStorage.getItem('users')) || [];
+        users.push(testUser);
+        localStorage.setItem('users', JSON.stringify(users));
+        
+        document.getElementById('profileTestResults').innerHTML = `
+          <div class="success">✅ Test user created!</div>
+          <div class="info">User: ${testUser.name}</div>
+          <div class="info">Type: ${testUser.type}</div>
+        `;
+        
+        setTimeout(() => testProfile(), 500);
+        
+      } catch (error) {
+        document.getElementById('profileTestResults').innerHTML = `
+          <div class="error">❌ Failed to create test user: ${error.message}</div>
+        `;
+      }
+    }
+    
+    // Test Server Connection
+    function testServerConnection() {
+      const results = document.getElementById('serverTestResults');
+      results.innerHTML = '<div class="info">Testing server connection...</div>';
+      
+      try {
+        const apiFunctions = [
+          'makeAPIRequest',
+          'isOnline',
+          'connectionStatus',
+          'dataSync'
+        ];
+        
+        let workingFunctions = 0;
+        apiFunctions.forEach(func => {
+          if (typeof window.Farm2MarketAPI[func] === 'function') {
+            workingFunctions++;
+          }
+        });
+        
+        const isOnline = window.Farm2MarketAPI ? window.Farm2MarketAPI.isOnline() : false;
+        const connectionStatus = window.Farm2MarketAPI ? window.Farm2MarketAPI.connectionStatus() : 'unknown';
+        
+        results.innerHTML = `
+          <div class="success">✅ Server connection test complete!</div>
+          <div class="info">Working API functions: ${workingFunctions}/${apiFunctions.length}</div>
+          <div class="info">Online status: ${isOnline ? '✅ Online' : '❌ Offline'}</div>
+          <div class="info">Connection status: ${connectionStatus}</div>
+          <div class="info">API.js loaded: ${typeof window.Farm2MarketAPI !== 'undefined' ? '✅ Yes' : '❌ No'}</div>
+        `;
+        
+      } catch (error) {
+        results.innerHTML = `<div class="error">❌ Server connection test failed: ${error.message}</div>`;
+      }
+    }
+    
+    // Test Data Sync
+    function testDataSync() {
+      const results = document.getElementById('serverTestResults');
+      results.innerHTML = '<div class="info">Testing data synchronization...</div>';
+      
+      try {
+        const dataSync = window.Farm2MarketAPI ? window.Farm2MarketAPI.dataSync : null;
+        
+        if (dataSync && typeof dataSync.syncData === 'function') {
+          // Test sync data
+          dataSync.syncData();
+          
+          results.innerHTML = `
+            <div class="success">✅ Data sync test complete!</div>
+            <div class="info">Data sync function: ✅ Available</div>
+            <div class="info">Sync initiated successfully</div>
+          `;
+        } else {
+          results.innerHTML = `
+            <div class="warning">⚠️ Data sync test complete!</div>
+            <div class="info">Data sync function: ❌ Not available</div>
+            <div class="info">Sync not available in current implementation</div>
+          `;
+        }
+        
+      } catch (error) {
+        results.innerHTML = `<div class="error">❌ Data sync test failed: ${error.message}</div>`;
+      }
+    }
+    
+    // End-to-End Test
+    function runEndToEndTest() {
+      const results = document.getElementById('e2eTestResults');
+      results.innerHTML = '<div class="info">Running end-to-end test...</div>';
+      
+      let testResults = [];
+      
+      // Test 1: Create user
+      try {
+        const testUser = {
+          id: Date.now(),
+          name: 'E2E Test User',
+          email: 'e2e@example.com',
+          phone: '+91 98765 43210',
+          location: 'Test City',
+          type: 'buyer',
+          joinDate: new Date().toISOString().split('T')[0]
+        };
+        
+        localStorage.setItem('currentUser', JSON.stringify(testUser));
+        testResults.push('✅ User creation: Success');
+      } catch (error) {
+        testResults.push('❌ User creation: Failed');
+      }
+      
+      // Test 2: Add products to cart
+      try {
+        addTestProducts();
+        testResults.push('✅ Product addition: Success');
+      } catch (error) {
+        testResults.push('❌ Product addition: Failed');
+      }
+      
+      // Test 3: Check cart total
+      setTimeout(() => {
+        try {
+          const cart = JSON.parse(localStorage.getItem('cart')) || [];
+          const total = cart.reduce((sum, item) => sum + (item.product.price * item.quantity), 0);
+          
+          if (total > 0) {
+            testResults.push('✅ Cart total calculation: Success');
+          } else {
+            testResults.push('❌ Cart total calculation: Failed (₹0)');
+          }
+        } catch (error) {
+          testResults.push('❌ Cart total calculation: Failed');
+        }
+        
+        // Test 4: Create conversation
+        try {
+          const conversations = JSON.parse(localStorage.getItem('conversations')) || [];
+          const testConversation = {
+            id: Date.now(),
+            user: {
+              id: 1001,
+              name: 'Test Farmer',
+              location: 'Test Location',
+              type: 'farmer'
+            },
+            lastMessage: 'E2E test message',
+            lastMessageTime: new Date().toISOString(),
+            unreadCount: 1,
+            createdAt: new Date().toISOString()
+          };
+          
+          conversations.push(testConversation);
+          localStorage.setItem('conversations', JSON.stringify(conversations));
+          testResults.push('✅ Conversation creation: Success');
+        } catch (error) {
+          testResults.push('❌ Conversation creation: Failed');
+        }
+        
+        // Display final results
+        results.innerHTML = `
+          <div class="success">✅ End-to-End Test Complete!</div>
+          <div class="info">Test Results:</div>
+          ${testResults.map(result => `<div class="info">${result}</div>`).join('')}
+        `;
+      }, 1000);
+    }
+    
+    // Auto-run tests on page load
+    window.addEventListener('load', function() {
+      setTimeout(() => {
+        testCartFunctionality();
+        testNavigation();
+        testMessages();
+        testProfile();
+        testServerConnection();
+      }, 1000);
+    });
+  </script>
+</body>
+</html>

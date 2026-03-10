@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Messages - Farm2Market</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <div class="logo-section">
+        <h1 class="logo">🌾 Farm2Market</h1>
+        <span class="tagline">Direct from Farm to Your Table</span>
+      </div>
+      <nav class="nav">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="products.html" class="nav-link">Products</a>
+        <a href="farmers.html" class="nav-link">Farmers</a>
+        <a href="messages.html" class="nav-link active">Messages <span id="messageCount" class="badge">0</span></a>
+        <a href="cart.html" class="nav-link">Cart <span id="cartCount" class="badge">0</span></a>
+        <a href="profile.html" class="nav-link">Profile</a>
+        <div class="auth-buttons">
+          <button class="btn btn-outline" onclick="showLoginModal()">Login</button>
+          <button class="btn btn-primary" onclick="showRegisterModal()">Register</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="messages-container">
+      <div class="container">
+        <div class="messages-header">
+          <h2><i class="fas fa-comments"></i> Messages</h2>
+          <p>Connect directly with farmers and buyers</p>
+        </div>
+        
+        <div class="chat-container">
+          <!-- Chat Sidebar -->
+          <div class="chat-sidebar">
+            <div class="sidebar-header">
+              <h3>Conversations</h3>
+              <button class="btn btn-primary btn-small" onclick="startNewConversation()">
+                <i class="fas fa-plus"></i> New Chat
+              </button>
+            </div>
+            
+            <div class="conversations-list" id="conversationsList">
+              <!-- Conversations will be loaded here -->
+            </div>
+          </div>
+          
+          <!-- Chat Main Area -->
+          <div class="chat-main">
+            <div class="chat-header" id="chatHeader">
+              <div class="chat-user-info">
+                <div class="user-avatar">👨‍🌾</div>
+                <div class="user-details">
+                  <h4 id="chatUserName">Select a conversation</h4>
+                  <p id="chatUserLocation">Choose a farmer or buyer to start chatting</p>
+                </div>
+              </div>
+              <div class="chat-actions">
+                <button class="btn btn-outline btn-small" onclick="viewProfile()">
+                  <i class="fas fa-user"></i> Profile
+                </button>
+                <button class="btn btn-outline btn-small" onclick="viewProducts()">
+                  <i class="fas fa-box"></i> Products
+                </button>
+              </div>
+            </div>
+            
+            <div class="chat-messages" id="chatMessages">
+              <div class="welcome-message">
+                <i class="fas fa-comments"></i>
+                <h3>Welcome to Farm2Market Messages</h3>
+                <p>Start a conversation with farmers or buyers to discuss products, pricing, and orders.</p>
+                <button class="btn btn-primary" onclick="startNewConversation()">
+                  <i class="fas fa-plus"></i> Start New Conversation
+                </button>
+              </div>
+            </div>
+            
+            <div class="chat-input" id="chatInput" style="display: none;">
+              <input type="text" id="messageInput" placeholder="Type your message..." onkeypress="handleKeyPress(event)">
+              <button class="btn btn-primary" onclick="sendMessage()">
+                <i class="fas fa-paper-plane"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- New Conversation Modal -->
+  <div id="newConversationModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('newConversationModal')">&times;</span>
+      <h2>Start New Conversation</h2>
+      
+      <div class="conversation-type">
+        <button class="btn btn-outline" onclick="selectConversationType('farmer')">
+          <i class="fas fa-seedling"></i> Message a Farmer
+        </button>
+        <button class="btn btn-outline" onclick="selectConversationType('buyer')">
+          <i class="fas fa-shopping-cart"></i> Message a Buyer
+        </button>
+      </div>
+      
+      <div id="conversationForm" style="display: none;">
+        <div class="form-group">
+          <label for="conversationSearch">Search by name or location:</label>
+          <input type="text" id="conversationSearch" placeholder="Type name or location..." oninput="searchUsers()">
+        </div>
+        
+        <div class="users-list" id="usersList">
+          <!-- Users will be loaded here -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Order Modal -->
+  <div id="orderModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('orderModal')">&times;</span>
+      <h2>Create Order</h2>
+      
+      <form id="orderForm">
+        <div class="form-group">
+          <label for="orderProduct">Product:</label>
+          <select id="orderProduct" required>
+            <option value="">Select Product</option>
+          </select>
+        </div>
+        
+        <div class="form-group">
+          <label for="orderQuantity">Quantity:</label>
+          <input type="number" id="orderQuantity" min="1" required>
+        </div>
+        
+        <div class="form-group">
+          <label for="orderPrice">Price per unit (₹):</label>
+          <input type="number" id="orderPrice" step="0.01" required>
+        </div>
+        
+        <div class="form-group">
+          <label for="orderNotes">Notes (optional):</label>
+          <textarea id="orderNotes" rows="3" placeholder="Any special requirements..."></textarea>
+        </div>
+        
+        <button type="submit" class="btn btn-primary btn-full">Create Order</button>
+      </form>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>Farm2Market</h3>
+          <p>Connecting farmers directly to buyers for a sustainable future.</p>
+        </div>
+        <div class="footer-section">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="products.html">Products</a></li>
+            <li><a href="farmers.html">Farmers</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h4>Support</h4>
+          <ul>
+            <li><a href="help.html">Help Center</a></li>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="terms.html">Terms of Service</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2024 Farm2Market. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script src="api.js"></script>
+  <script src="messages.js"></script>
+</body>
+</html>

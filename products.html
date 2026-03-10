@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Products - Farm2Market</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <div class="logo-section">
+        <h1 class="logo">🌾 Farm2Market</h1>
+        <span class="tagline">Direct from Farm to Your Table</span>
+      </div>
+      <nav class="nav">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="products.html" class="nav-link active">Products</a>
+        <a href="farmers.html" class="nav-link">Farmers</a>
+        <a href="messages.html" class="nav-link">Messages <span id="messageCount" class="badge">0</span></a>
+        <a href="cart.html" class="nav-link">Cart <span id="cartCount" class="badge">0</span></a>
+        <a href="profile.html" class="nav-link">Profile</a>
+        <div class="auth-buttons">
+          <button class="btn btn-outline" onclick="showLoginModal()">Login</button>
+          <button class="btn btn-primary" onclick="showRegisterModal()">Register</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Search and Filters -->
+    <section class="search-filters">
+      <div class="container">
+        <div class="search-bar">
+          <input type="text" id="searchInput" placeholder="Search products, farmers, or locations..." class="search-input">
+          <button class="btn btn-primary" onclick="searchProducts()">
+            <i class="fas fa-search"></i> Search
+          </button>
+        </div>
+        
+        <div class="filters">
+          <div class="filter-group">
+            <label for="categoryFilter">Category:</label>
+            <select id="categoryFilter" class="filter-select">
+              <option value="">All Categories</option>
+              <option value="vegetables">Vegetables</option>
+              <option value="fruits">Fruits</option>
+              <option value="grains">Grains</option>
+              <option value="spices">Spices</option>
+            </select>
+          </div>
+          
+          <div class="filter-group">
+            <label for="priceRange">Price Range:</label>
+            <select id="priceRange" class="filter-select">
+              <option value="">All Prices</option>
+              <option value="0-50">₹0 - ₹50</option>
+              <option value="50-100">₹50 - ₹100</option>
+              <option value="100-200">₹100 - ₹200</option>
+              <option value="200+">₹200+</option>
+            </select>
+          </div>
+          
+          <div class="filter-group">
+            <label for="locationFilter">Location:</label>
+            <select id="locationFilter" class="filter-select">
+              <option value="">All Locations</option>
+              <option value="punjab">Punjab</option>
+              <option value="haryana">Haryana</option>
+              <option value="rajasthan">Rajasthan</option>
+              <option value="up">Uttar Pradesh</option>
+            </select>
+          </div>
+          
+          <div class="filter-group">
+            <label for="sortBy">Sort By:</label>
+            <select id="sortBy" class="filter-select">
+              <option value="name">Name</option>
+              <option value="price-low">Price: Low to High</option>
+              <option value="price-high">Price: High to Low</option>
+              <option value="rating">Rating</option>
+              <option value="location">Location</option>
+            </select>
+          </div>
+          
+          <button class="btn btn-outline" onclick="clearFilters()">Clear Filters</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Products Grid -->
+    <section class="products-section">
+      <div class="container">
+        <div class="products-header">
+          <h2>Fresh Agricultural Products</h2>
+          <div class="products-count">
+            <span id="productsCount">0</span> products found
+          </div>
+        </div>
+        
+        <div class="products-grid" id="productsGrid">
+          <!-- Products will be loaded dynamically -->
+        </div>
+        
+        <div class="loading" id="loadingIndicator" style="display: none;">
+          <div class="loading"></div>
+          <p>Loading products...</p>
+        </div>
+        
+        <div class="no-products" id="noProducts" style="display: none;">
+          <i class="fas fa-search"></i>
+          <h3>No products found</h3>
+          <p>Try adjusting your search criteria or filters</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Real-time Price Updates -->
+    <section class="price-updates">
+      <div class="container">
+        <div class="price-updates-header">
+          <h3><i class="fas fa-chart-line"></i> Real-time Price Updates</h3>
+          <p>Prices are updated every 30 seconds based on current market conditions</p>
+        </div>
+        <div class="price-ticker" id="priceTicker">
+          <!-- Price updates will be shown here -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Product Detail Modal -->
+  <div id="productModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('productModal')">&times;</span>
+      <div id="productDetail">
+        <!-- Product details will be loaded here -->
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>Farm2Market</h3>
+          <p>Connecting farmers directly to buyers for a sustainable future.</p>
+        </div>
+        <div class="footer-section">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="products.html">Products</a></li>
+            <li><a href="farmers.html">Farmers</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h4>Support</h4>
+          <ul>
+            <li><a href="help.html">Help Center</a></li>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="terms.html">Terms of Service</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2024 Farm2Market. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script src="api.js"></script>
+  <script src="products.js"></script>
+</body>
+</html>

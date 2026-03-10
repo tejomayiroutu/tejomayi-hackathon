@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile - Farm2Market</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <div class="logo-section">
+        <h1 class="logo">🌾 Farm2Market</h1>
+        <span class="tagline">Direct from Farm to Your Table</span>
+      </div>
+      <nav class="nav">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="products.html" class="nav-link">Products</a>
+        <a href="farmers.html" class="nav-link">Farmers</a>
+        <a href="messages.html" class="nav-link">Messages <span id="messageCount" class="badge">0</span></a>
+        <a href="cart.html" class="nav-link">Cart <span id="cartCount" class="badge">0</span></a>
+        <a href="profile.html" class="nav-link active">Profile</a>
+        <div class="auth-buttons">
+          <button class="btn btn-outline" onclick="logout()">Logout</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="profile-container">
+      <div class="container">
+        <div class="profile-header">
+          <h2><i class="fas fa-user"></i> Your Profile</h2>
+          <p>Manage your account information and preferences</p>
+        </div>
+        
+        <div class="profile-content">
+          <div class="profile-card">
+            <div class="profile-info" id="profileInfo">
+              <!-- Profile information will be loaded here -->
+            </div>
+          </div>
+          
+          <div class="profile-actions">
+            <div class="action-card">
+              <h3><i class="fas fa-shopping-cart"></i> Order History</h3>
+              <p>View your past orders and their status</p>
+              <button class="btn btn-primary" onclick="viewOrderHistory()">View Orders</button>
+            </div>
+            
+            <div class="action-card">
+              <h3><i class="fas fa-comments"></i> Messages</h3>
+              <p>Check your conversations with farmers</p>
+              <button class="btn btn-primary" onclick="window.location.href='messages.html'">View Messages</button>
+            </div>
+            
+            <div class="action-card">
+              <h3><i class="fas fa-cog"></i> Settings</h3>
+              <p>Update your account settings and preferences</p>
+              <button class="btn btn-outline" onclick="editProfile()">Edit Profile</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>Farm2Market</h3>
+          <p>Connecting farmers directly to buyers for a sustainable future.</p>
+        </div>
+        <div class="footer-section">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="products.html">Products</a></li>
+            <li><a href="farmers.html">Farmers</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h4>Support</h4>
+          <ul>
+            <li><a href="help.html">Help Center</a></li>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="terms.html">Terms of Service</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2024 Farm2Market. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script src="api.js"></script>
+  <script src="profile.js"></script>
+</body>
+</html>
+

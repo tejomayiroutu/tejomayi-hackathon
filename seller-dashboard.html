@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Seller Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="header">
+    <h1 class="logo">Farm2Market</h1>
+    <nav class="nav">
+      <a href="index.html">Home</a>
+      <a href="products.html">Products</a>
+      <a href="profile.html">Profile</a>
+    </nav>
+  </header>
+
+  <section class="dashboard-section">
+    <h2>Seller Dashboard - Add Product</h2>
+
+    <form id="productForm">
+      <label>Product Name:</label>
+      <input type="text" id="productName" required>
+
+      <label>Price (₹):</label>
+      <input type="number" id="productPrice" required>
+
+      <label>Quantity (kg):</label>
+      <input type="number" id="productQuantity" required>
+
+      <label>Pincode:</label>
+      <input type="text" id="productPincode" required>
+
+      <label>Image URL:</label>
+      <input type="text" id="productImage" placeholder="https://example.com/img.jpg">
+
+      <button type="submit">Add Product</button>
+    </form>
+
+    <h3>My Products</h3>
+    <div id="sellerProducts" class="product-grid"></div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
+

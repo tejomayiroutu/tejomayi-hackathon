@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buyer Dashboard - Farm2Market</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <div class="logo-section">
+        <h1 class="logo">🌾 Farm2Market</h1>
+        <span class="tagline">Direct from Farm to Your Table</span>
+      </div>
+      <nav class="nav">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="products.html" class="nav-link">Products</a>
+        <a href="farmers.html" class="nav-link">Farmers</a>
+        <a href="messages.html" class="nav-link">Messages <span id="messageCount" class="badge">0</span></a>
+        <a href="cart.html" class="nav-link">Cart <span id="cartCount" class="badge">0</span></a>
+        <a href="profile.html" class="nav-link active">Profile</a>
+        <div class="auth-buttons">
+          <button class="btn btn-outline" onclick="logout()">Logout</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="buyer-dashboard-container">
+      <div class="container">
+        <div class="dashboard-header">
+          <h2><i class="fas fa-shopping-cart"></i> Buyer Dashboard</h2>
+          <p>Manage your orders and track your purchases</p>
+        </div>
+        
+        <div class="dashboard-content">
+          <div class="dashboard-card">
+            <h3><i class="fas fa-box"></i> Your Orders</h3>
+            <div id="buyer-orders">
+              <!-- Orders will be loaded here -->
+            </div>
+          </div>
+          
+          <div class="dashboard-card">
+            <h3><i class="fas fa-chart-line"></i> Order Statistics</h3>
+            <div id="order-stats">
+              <!-- Statistics will be loaded here -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>Farm2Market</h3>
+          <p>Connecting farmers directly to buyers for a sustainable future.</p>
+        </div>
+        <div class="footer-section">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="products.html">Products</a></li>
+            <li><a href="farmers.html">Farmers</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h4>Support</h4>
+          <ul>
+            <li><a href="help.html">Help Center</a></li>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="terms.html">Terms of Service</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2024 Farm2Market. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script src="api.js"></script>
+  <script>
+    // Initialize dashboard
+    document.addEventListener('DOMContentLoaded', function() {
+      loadBuyerOrders();
+      updateCartCount();
+      updateMessageCount();
+    });
+    
+    function loadBuyerOrders() {
+      const orders = JSON.parse(localStorage.getItem('orders')) || [];
+      const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+      
+      if (!currentUser) {
+        window.location.href = 'index.html';
+        return;
+      }
+      
+      const userOrders = orders.filter(order => order.userId === currentUser.id);
+      const ordersContainer = document.getElementById('buyer-orders');
+      
+      if (userOrders.length === 0) {
+        ordersContainer.innerHTML = `
+          <div style="text-align: center; padding: 2rem; color: #666;">
+            <i class="fas fa-shopping-cart" style="font-size: 3rem; margin-bottom: 1rem; opacity: 0.5;"></i>
+            <h4>No orders yet</h4>
+            <p>Start shopping to see your orders here</p>
+            <a href="products.html" class="btn btn-primary">Browse Products</a>
+          </div>
+        `;
+      } else {
+        ordersContainer.innerHTML = userOrders.map(order => `
+          <div class="order-card">
+            <div class="order-header">
+              <h4>Order #${order.id}</h4>
+              <span class="order-status ${order.status}">${order.status}</span>
+            </div>
+            <div class="order-details">
+              <p><strong>Date:</strong> ${new Date(order.createdAt).toLocaleDateString()}</p>
+              <p><strong>Total:</strong> ₹${order.total.toFixed(2)}</p>
+              <p><strong>Items:</strong> ${order.items.length} items</p>
+            </div>
+          </div>
+        `).join('');
+      }
+      
+      // Update statistics
+      const totalOrders = userOrders.length;
+      const totalSpent = userOrders.reduce((sum, order) => sum + order.total, 0);
+      const avgOrderValue = totalOrders > 0 ? totalSpent / totalOrders : 0;
+      
+      document.getElementById('order-stats').innerHTML = `
+        <div class="stat-item">
+          <h4>${totalOrders}</h4>
+          <p>Total Orders</p>
+        </div>
+        <div class="stat-item">
+          <h4>₹${totalSpent.toFixed(2)}</h4>
+          <p>Total Spent</p>
+        </div>
+        <div class="stat-item">
+          <h4>₹${avgOrderValue.toFixed(2)}</h4>
+          <p>Average Order Value</p>
+        </div>
+      `;
+    }
+    
+    function updateCartCount() {
+      const cart = JSON.parse(localStorage.getItem('cart')) || [];
+      const cartCount = document.getElementById('cartCount');
+      if (cartCount) {
+        cartCount.textContent = cart.reduce((total, item) => total + item.quantity, 0);
+      }
+    }
+    
+    function updateMessageCount() {
+      const conversations = JSON.parse(localStorage.getItem('conversations')) || [];
+      const totalUnread = conversations.reduce((total, conv) => total + (conv.unreadCount || 0), 0);
+      const messageCount = document.getElementById('messageCount');
+      if (messageCount) {
+        messageCount.textContent = totalUnread;
+      }
+    }
+  </script>
+</body>
+</html>

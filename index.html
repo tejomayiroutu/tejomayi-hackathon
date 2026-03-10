@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Farm2Market - Connect Farmers & Buyers</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <div class="logo-section">
+        <h1 class="logo">🌾 Farm2Market</h1>
+        <span class="tagline">Direct from Farm to Your Table</span>
+      </div>
+      <nav class="nav">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="products.html" class="nav-link">Products</a>
+        <a href="farmers.html" class="nav-link">Farmers</a>
+        <a href="messages.html" class="nav-link">Messages <span id="messageCount" class="badge">0</span></a>
+        <a href="cart.html" class="nav-link">Cart <span id="cartCount" class="badge">0</span></a>
+        <a href="profile.html" class="nav-link">Profile</a>
+        <div class="auth-buttons">
+          <button class="btn btn-outline" onclick="showLoginModal()">Login</button>
+          <button class="btn btn-primary" onclick="showRegisterModal()">Register</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+      <div class="hero-content">
+        <h2>Fresh Produce Directly from Local Farmers</h2>
+        <p>Connect with farmers in your area, get real-time pricing, and support local agriculture</p>
+        <div class="hero-buttons">
+          <button class="btn btn-primary btn-large" onclick="showRegisterModal()">Start Shopping</button>
+          <button class="btn btn-outline btn-large" onclick="showRegisterModal('seller')">Sell Your Produce</button>
+        </div>
+      </div>
+      <div class="hero-image">
+        <div class="floating-cards">
+          <div class="product-card floating">🍅 Fresh Tomatoes</div>
+          <div class="product-card floating">🥕 Organic Carrots</div>
+          <div class="product-card floating">🥔 Farm Potatoes</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+      <div class="container">
+        <h2>Why Choose Farm2Market?</h2>
+        <div class="features-grid">
+          <div class="feature-card">
+            <i class="fas fa-dollar-sign"></i>
+            <h3>Real-time Pricing</h3>
+            <p>Get live market prices for all agricultural products</p>
+          </div>
+          <div class="feature-card">
+            <i class="fas fa-comments"></i>
+            <h3>Direct Communication</h3>
+            <p>Chat directly with farmers for better deals</p>
+          </div>
+          <div class="feature-card">
+            <i class="fas fa-map-marker-alt"></i>
+            <h3>Location-based</h3>
+            <p>Find farmers and products in your local area</p>
+          </div>
+          <div class="feature-card">
+            <i class="fas fa-handshake"></i>
+            <h3>Secure Transactions</h3>
+            <p>We ensure safe delivery and payment completion</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Location Filter -->
+    <section class="location-filter">
+      <div class="container">
+        <h2>Find Products Near You</h2>
+        <div class="filter-controls">
+          <select id="stateFilter" class="filter-select">
+            <option value="">Select State</option>
+            <option value="punjab">Punjab</option>
+            <option value="haryana">Haryana</option>
+            <option value="rajasthan">Rajasthan</option>
+            <option value="up">Uttar Pradesh</option>
+            <option value="mp">Madhya Pradesh</option>
+          </select>
+          <select id="districtFilter" class="filter-select">
+            <option value="">Select District</option>
+          </select>
+          <button class="btn btn-primary" onclick="filterByLocation()">Find Local Products</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section class="featured-products">
+      <div class="container">
+        <h2>Featured Products</h2>
+        <div class="products-grid" id="featuredProducts">
+          <!-- Products will be loaded dynamically -->
+        </div>
+        <button class="btn btn-outline" onclick="window.location.href='products.html'">View All Products</button>
+      </div>
+    </section>
+
+    <!-- Statistics -->
+    <section class="stats">
+      <div class="container">
+        <div class="stats-grid">
+          <div class="stat-item">
+            <h3 id="farmersCount">500+</h3>
+            <p>Registered Farmers</p>
+          </div>
+          <div class="stat-item">
+            <h3 id="productsCount">1000+</h3>
+            <p>Products Available</p>
+          </div>
+          <div class="stat-item">
+            <h3 id="ordersCount">2500+</h3>
+            <p>Successful Orders</p>
+          </div>
+          <div class="stat-item">
+            <h3 id="locationsCount">50+</h3>
+            <p>Districts Covered</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Login Modal -->
+  <div id="loginModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('loginModal')">&times;</span>
+      <h2>Login to Farm2Market</h2>
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="loginEmail">Email</label>
+          <input type="email" id="loginEmail" required>
+        </div>
+        <div class="form-group">
+          <label for="loginPassword">Password</label>
+          <input type="password" id="loginPassword" required>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">Login</button>
+      </form>
+      <p>Don't have an account? <a href="#" onclick="showRegisterModal()">Register here</a></p>
+    </div>
+  </div>
+
+  <!-- Register Modal -->
+  <div id="registerModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('registerModal')">&times;</span>
+      <h2>Join Farm2Market</h2>
+      <div class="user-type-selector">
+        <button class="user-type-btn active" data-type="buyer">I'm a Buyer</button>
+        <button class="user-type-btn" data-type="seller">I'm a Farmer</button>
+      </div>
+      <form id="registerForm">
+        <div class="form-group">
+          <label for="registerName">Full Name</label>
+          <input type="text" id="registerName" required>
+        </div>
+        <div class="form-group">
+          <label for="registerEmail">Email</label>
+          <input type="email" id="registerEmail" required>
+        </div>
+        <div class="form-group">
+          <label for="registerPhone">Phone Number</label>
+          <input type="tel" id="registerPhone" required>
+        </div>
+        <div class="form-group">
+          <label for="registerLocation">Location (District, State)</label>
+          <input type="text" id="registerLocation" placeholder="e.g., Ludhiana, Punjab" required>
+        </div>
+        <div class="form-group">
+          <label for="registerPassword">Password</label>
+          <input type="password" id="registerPassword" required>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">Register</button>
+      </form>
+      <p>Already have an account? <a href="#" onclick="showLoginModal()">Login here</a></p>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>Farm2Market</h3>
+          <p>Connecting farmers directly to buyers for a sustainable future.</p>
+        </div>
+        <div class="footer-section">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="products.html">Products</a></li>
+            <li><a href="farmers.html">Farmers</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h4>Support</h4>
+          <ul>
+            <li><a href="help.html">Help Center</a></li>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="terms.html">Terms of Service</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2024 Farm2Market. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script src="api.js"></script>
+</body>
+</html>

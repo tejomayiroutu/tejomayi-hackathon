@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Test - Farm2Market</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <div class="logo-section">
+        <h1 class="logo">🌾 Farm2Market</h1>
+        <span class="tagline">Direct from Farm to Your Table</span>
+      </div>
+      <nav class="nav">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="products.html" class="nav-link">Products</a>
+        <a href="farmers.html" class="nav-link">Farmers</a>
+        <a href="messages.html" class="nav-link">Messages <span id="messageCount" class="badge">0</span></a>
+        <a href="cart.html" class="nav-link">Cart <span id="cartCount" class="badge">0</span></a>
+        <a href="profile.html" class="nav-link">Profile</a>
+        <div class="auth-buttons">
+          <button class="btn btn-outline" onclick="showLoginModal()">Login</button>
+          <button class="btn btn-primary" onclick="showRegisterModal()">Register</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="container" style="padding: 2rem 0;">
+      <h2>Test Page - Cart Functionality</h2>
+      
+      <div style="margin: 2rem 0;">
+        <h3>Test Cart Operations</h3>
+        <button class="btn btn-primary" onclick="testAddToCart()">Add Test Product to Cart</button>
+        <button class="btn btn-outline" onclick="testClearCart()">Clear Cart</button>
+        <button class="btn btn-outline" onclick="testShowCart()">Show Cart Data</button>
+      </div>
+      
+      <div id="testResults" style="background: #f8f9fa; padding: 1rem; border-radius: 8px; margin: 1rem 0;">
+        <h4>Test Results:</h4>
+        <div id="testOutput">Click buttons above to test functionality</div>
+      </div>
+      
+      <div style="margin: 2rem 0;">
+        <h3>Navigation Test</h3>
+        <p>Test if all navigation links work:</p>
+        <a href="index.html" class="btn btn-outline">Home</a>
+        <a href="products.html" class="btn btn-outline">Products</a>
+        <a href="farmers.html" class="btn btn-outline">Farmers</a>
+        <a href="messages.html" class="btn btn-outline">Messages</a>
+        <a href="cart.html" class="btn btn-outline">Cart</a>
+        <a href="profile.html" class="btn btn-outline">Profile</a>
+      </div>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+  <script src="api.js"></script>
+  <script>
+    // Test functions
+    function testAddToCart() {
+      try {
+        // Create a test product
+        const testProduct = {
+          id: 999,
+          name: "Test Product",
+          price: 50,
+          location: "Test Location",
+          farmer: "Test Farmer",
+          farmerId: 999,
+          image: "🧪",
+          category: "test",
+          quantity: 100,
+          unit: "kg",
+          description: "Test product for testing",
+          rating: 5.0,
+          reviews: 1
+        };
+        
+        // Add to products array if not exists
+        if (!window.Farm2Market.products.find(p => p.id === 999)) {
+          window.Farm2Market.products.push(testProduct);
+        }
+        
+        // Add to cart
+        addToCart(999);
+        
+        document.getElementById('testOutput').innerHTML = `
+          <div style="color: green;">✅ Test product added to cart successfully!</div>
+          <div>Cart count: ${document.getElementById('cartCount').textContent}</div>
+        `;
+      } catch (error) {
+        document.getElementById('testOutput').innerHTML = `
+          <div style="color: red;">❌ Error adding to cart: ${error.message}</div>
+        `;
+      }
+    }
+    
+    function testClearCart() {
+      try {
+        if (window.CartPage && window.CartPage.clearCart) {
+          window.CartPage.clearCart();
+        } else {
+          // Fallback
+          cart = [];
+          localStorage.setItem('cart', JSON.stringify(cart));
+          updateCartCount();
+        }
+        
+        document.getElementById('testOutput').innerHTML = `
+          <div style="color: green;">✅ Cart cleared successfully!</div>
+          <div>Cart count: ${document.getElementById('cartCount').textContent}</div>
+        `;
+      } catch (error) {
+        document.getElementById('testOutput').innerHTML = `
+          <div style="color: red;">❌ Error clearing cart: ${error.message}</div>
+        `;
+      }
+    }
+    
+    function testShowCart() {
+      try {
+        const cartData = JSON.parse(localStorage.getItem('cart')) || [];
+        const cartCount = cartData.reduce((total, item) => total + item.quantity, 0);
+        
+        document.getElementById('testOutput').innerHTML = `
+          <div style="color: blue;">📊 Cart Data:</div>
+          <div>Items in cart: ${cartCount}</div>
+          <div>Cart data: <pre>${JSON.stringify(cartData, null, 2)}</pre></div>
+        `;
+      } catch (error) {
+        document.getElementById('testOutput').innerHTML = `
+          <div style="color: red;">❌ Error showing cart: ${error.message}</div>
+        `;
+      }
+    }
+  </script>
+</body>
+</html>
